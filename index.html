@@ -1,0 +1,286 @@
+﻿import { useRef } from "react";
+import { Mail, MapPin, Download, ArrowUpRight } from "lucide-react";
+
+// Single-file React resume website using Tailwind CSS
+// Clean, responsive, and print-friendly.
+
+const Section = ({ id, title, children }: { id: string; title: string; children: React.ReactNode }) => (
+  <section id={id} className="scroll-mt-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight mb-6">{title}</h2>
+    <div className="space-y-4 text-base leading-7 text-zinc-700">{children}</div>
+  </section>
+);
+
+const Card = ({ children }: { children: React.ReactNode }) => (
+  <div className="rounded-2xl border border-zinc-200 bg-white shadow-sm p-6">{children}</div>
+);
+
+const Badge = ({ children }: { children: React.ReactNode }) => (
+  <span className="inline-flex items-center rounded-full border border-zinc-200 px-3 py-1 text-xs sm:text-sm leading-5 bg-zinc-50">
+    {children}
+  </span>
+);
+
+export default function ResumeSite() {
+  const topRef = useRef<HTMLDivElement>(null);
+
+  const handlePrint = () => window.print();
+
+  return (
+    <div ref={topRef} className="min-h-screen bg-gradient-to-b from-white to-zinc-50 text-zinc-900">
+      {/* Sticky Nav */}
+      <header className="sticky top-0 z-50 backdrop-blur bg-white/70 border-b border-zinc-200">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          <nav className="hidden sm:flex gap-6 text-sm">
+            {[
+              ["About", "about"],
+              ["Work", "work"],
+              ["Education", "education"],
+              ["Skills", "skills"],
+              ["Expertise", "expertise"],
+              ["Interests", "interests"],
+              ["Contact", "contact"],
+            ].map(([label, href]) => (
+              <a key={href} href={`#${href}`} className="hover:text-zinc-900 text-zinc-600">
+                {label}
+              </a>
+            ))}
+          </nav>
+          <div className="flex gap-2">
+            <button onClick={handlePrint} className="inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm hover:bg-zinc-50">
+              <Download className="h-4 w-4" /> Download / Print
+            </button>
+            <a
+              href="mailto:vernie.malongayon@gmail.com"
+              className="hidden sm:inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm hover:bg-zinc-50"
+            >
+              <Mail className="h-4 w-4" /> Email
+            </a>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-16">
+        <div className="grid md:grid-cols-[1fr_auto] items-start gap-6 md:gap-10">
+          <div>
+            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight">Vernie Malongayon</h1>
+            <p className="mt-2 text-lg sm:text-xl text-zinc-600">Operations Supervisor</p>
+            <div className="mt-4 flex flex-wrap gap-3 text-sm text-zinc-700">
+              <a href="mailto:vernie.malongayon@gmail.com" className="inline-flex items-center gap-2">
+                <Mail className="h-4 w-4" /> vernie.malongayon@gmail.com
+              </a>
+              <span className="inline-flex items-center gap-2">
+                <MapPin className="h-4 w-4" /> Silang, Cavite
+              </span>
+            </div>
+          </div>
+          <div className="md:justify-self-end">
+            <div className="h-28 w-28 sm:h-32 sm:w-32 rounded-full bg-zinc-200 overflow-hidden ring-4 ring-white shadow-md">
+              {/* Optional: Replace with real headshot */}
+              <div className="h-full w-full grid place-items-center text-zinc-500 text-xs">Photo</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About */}
+      <Section id="about" title="About Me">
+        <Card>
+          <p>
+            With over a decade of combined experience in operations and team leadership, I bring a strong
+            track record of managing frontline teams to meet and exceed performance targets in fast-paced
+            environments. I specialize in intraday management, ensuring effective workload distribution,
+            real-time queue monitoring, and swift issue resolution to maintain service level agreements. My
+            leadership style is rooted in continuous coaching, performance development, and data-driven
+            decision-making. Committed to fostering accountability and growth, I align team performance with
+            organizational goals and create a culture centered on results and operational excellence.
+          </p>
+        </Card>
+      </Section>
+
+      {/* Work */}
+      <Section id="work" title="Work Experience">
+        <div className="grid gap-6">
+          <Card>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="text-xl font-semibold">Asurion Philippines — Operations Supervisor</h3>
+              <p className="text-sm text-zinc-600">Aug 2020 – Apr 2025</p>
+            </div>
+            <ul className="mt-3 list-disc pl-5 space-y-2">
+              <li>Managed technical support and sales operations for a telecommunications account.</li>
+              <li>Led coaching and development initiatives; recognized as Coach of the Quarter twice.</li>
+              <li>
+                Created and maintained performance reports to track metrics, address outliers, and support
+                data-driven decisions; generated actionable insights that led to an average 2–5% sales
+                performance increase.
+              </li>
+            </ul>
+          </Card>
+
+          <Card>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="text-xl font-semibold">iQor Philippines — Operations Supervisor</h3>
+              <p className="text-sm text-zinc-600">Mar 2018 – Feb 2020</p>
+            </div>
+            <ul className="mt-3 list-disc pl-5 space-y-2">
+              <li>Managed customer service operations for a telecommunications account.</li>
+              <li>
+                Completed two leadership development programs: AT&T Leadership Academy and Strategic
+                Performance Coaching.
+              </li>
+              <li>
+                Served as cluster point of contact, leading checkpoints, overseeing intraday management,
+                generating performance reports, and collaborating with clients and senior leadership; achieved
+                top cluster for a full quarter with initiatives driving a 5% increase in customer satisfaction.
+              </li>
+              <li>Prepared and attended weekly and monthly business reviews to present insights and action plans.</li>
+            </ul>
+          </Card>
+
+          <Card>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="text-xl font-semibold">Transcom Worldwide International</h3>
+              <p className="text-sm text-zinc-600">Jul 2010 – Mar 2018</p>
+            </div>
+            <div className="mt-3 space-y-4">
+              <div>
+                <h4 className="font-medium">Product Specialist Trainer (Oct 2012 – Mar 2018)</h4>
+                <ul className="mt-2 list-disc pl-5 space-y-2">
+                  <li>
+                    Facilitated foundational and upskill training programs, maintaining a 93% average pass rate over
+                    two years by adhering to training standards.
+                  </li>
+                  <li>Delivered performance coaching and conducted TNA to align learning with business goals.</li>
+                  <li>Managed training logistics and generated performance reports to support data-driven decisions.</li>
+                  <li>Led team development and calibration sessions while serving as interim supervisor.</li>
+                </ul>
+              </div>
+              <div>
+                <h4 className="font-medium">Agent (Jul 2010 – Oct 2012)</h4>
+                <ul className="mt-2 list-disc pl-5 space-y-2">
+                  <li>Served as technical support for English Telco account; recognized as top agent.</li>
+                  <li>Pioneered customer service on the same account; averaged 90% customer satisfaction.</li>
+                  <li>Provided peer mentoring and knowledge sharing to new agents for faster ramp-up.</li>
+                </ul>
+              </div>
+            </div>
+          </Card>
+        </div>
+      </Section>
+
+      {/* Education */}
+      <Section id="education" title="Education">
+        <Card>
+          <p className="text-lg font-medium">Technological Institute of the Philippines</p>
+          <p className="text-zinc-700">Bachelor’s Degree, Electrical Engineering</p>
+        </Card>
+      </Section>
+
+      {/* Skills / Tools */}
+      <Section id="skills" title="Proficiency in Tools">
+        <Card>
+          <div className="flex flex-wrap gap-2">
+            {[
+              "Alvaria",
+              "Asana",
+              "ChatGPT",
+              "CRM",
+              "Doodle",
+              "Gamma App",
+              "Google Calendar",
+              "Google Docs",
+              "Google Mail",
+              "Google Meet",
+              "Google Sheets",
+              "Google Slides",
+              "Microsoft Copilot",
+              "Microsoft Excel",
+              "Microsoft Outlook",
+              "Microsoft PowerPoint",
+              "Notebook LM",
+              "Notion",
+              "Outlook Calendar",
+              "Zoom",
+            ].map((tool) => (
+              <Badge key={tool}>{tool}</Badge>
+            ))}
+          </div>
+        </Card>
+      </Section>
+
+      {/* Expertise */}
+      <Section id="expertise" title="Task Expertise">
+        <Card>
+          <ul className="list-disc pl-5 space-y-2">
+            {[
+              "Data analysis and Project Management",
+              "Cross-Functional Coordination",
+              "Process Mapping and Improvement",
+              "Information Research",
+              "Document and Slide Deck Preparation",
+              "Customer Service and Sales",
+              "Schedule Management",
+              "Meeting Facilitation",
+              "Administrative and Communication",
+              "Technical Support",
+              "Intraday Management",
+              "Coaching and Feedback",
+              "Business Review",
+            ].map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </Card>
+      </Section>
+
+      {/* Interests */}
+      <Section id="interests" title="Interests">
+        <Card>
+          <div className="flex flex-wrap gap-2">
+            {["Forex trading", "Market Analysis", "Music"].map((i) => (
+              <Badge key={i}>{i}</Badge>
+            ))}
+          </div>
+        </Card>
+      </Section>
+
+      {/* Contact */}
+      <Section id="contact" title="Contact">
+        <Card>
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div className="space-y-1">
+              <a href="mailto:vernie.malongayon@gmail.com" className="inline-flex items-center gap-2">
+                <Mail className="h-5 w-5" /> vernie.malongayon@gmail.com
+              </a>
+              <p className="inline-flex items-center gap-2 text-zinc-700">
+                <MapPin className="h-5 w-5" /> Silang, Cavite
+              </p>
+            </div>
+            <a
+              href="#about"
+              className="inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm hover:bg-zinc-50"
+            >
+              Back to top <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </div>
+        </Card>
+      </Section>
+
+      {/* Footer */}
+      <footer className="py-10 text-center text-sm text-zinc-500">
+        © {new Date().getFullYear()} Vernie Malongayon · Resume Website
+      </footer>
+
+      {/* Print styles */}
+      <style>{`
+        @media print {
+          header, footer, a[href^="#"] { display: none !important; }
+          section { page-break-inside: avoid; }
+          .rounded-2xl { box-shadow: none !important; border-color: #e5e7eb !important; }
+          body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+      `}</style>
+    </div>
+  );
+}
